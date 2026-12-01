@@ -1,8 +1,25 @@
 # Pursuits MD 0.1
 
-A Markdown ticket tree with reciprocal links and generated Obsidian diagrams. Each ticket holds its goal, acceptance criteria, status, and notes. A parent file sits beside the ID-named folder that holds its children.
+Markdown tickets with a read-only query CLI and a separate Obsidian diagram helper.
 
-## Try the example
+## Query a flat ticket vault
+
+The read-only queries use a flat `tickets/` directory and title-based links. Run the example with [uv](https://docs.astral.sh/uv/).
+
+```sh
+uv run --script tools/pursuits.py check --vault examples/flat-vault
+uv run --script tools/pursuits.py next --vault examples/flat-vault --executor host --today 2028-02-27
+uv run --script tools/pursuits.py at-risk --vault examples/flat-vault --today 2028-02-29
+uv run --script tools/pursuits.py birthdays --vault examples/flat-vault --today 2028-02-27
+```
+
+Use one outcome per file, a unique title, and a short description with verifiable acceptance criteria. Put status and executor in YAML. Use `parent: '[[Parent Title]]'` for hierarchy and `blocked_by` for actual prerequisites. Put human feedback in a final Notes section and record verified completion in a Change Log or a linked Result.
+
+Use `start` only when work needs to wait and `due` for a real deadline. A due date sorts work without hiding it, even after it passes. `at-risk` includes unfinished host work due within two calendar days and overdue work. Use `triggers` for conditional human and chat plans, and `drafts` for planning.
+
+The vault defaults to the current directory. Set `--tickets-dir` or `--birthday-file` for custom vault-relative paths. The birthday file defaults to `birthdays.md` and uses a `## Birthdays` section with entries like `- **Example Person** - 02-29`. Pass `--json` for structured output or `--today` to replay a date. See the [flat ticket query requirements](openspec/flat-ticket-queries.md).
+
+## Try the diagram example
 
 From this directory, run the helper with [uv](https://docs.astral.sh/uv/). It uses Python 3.11 or newer and PyYAML.
 
